@@ -1,0 +1,53 @@
+<%- include('../partials/header') %>
+
+<div class="container mx-auto px-4 py-8">
+  <h1 class="text-2xl font-bold mb-6">Sipariş Yönetimi</h1>
+
+  <div class="bg-white rounded-lg shadow overflow-hidden">
+    <table class="min-w-full divide-y divide-gray-200">
+      <thead class="bg-gray-50">
+        <tr>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Sipariş No</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Bayi</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ürünler</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Toplam</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Tarih</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Durum</th>
+          <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">İşlemler</th>
+        </tr>
+      </thead>
+      <tbody class="bg-white divide-y divide-gray-200">
+        <% orders.forEach(order => { %>
+          <tr>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">#<%= order.id %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= order.dealer_name %></td>
+            <td class="px-6 py-4 text-sm text-gray-500"><%= order.items_text %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">₺<%= order.total.toFixed(2) %></td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500"><%= new Date(order.created_at).toLocaleString('tr-TR') %></td>
+            <td class="px-6 py-4 whitespace-nowrap">
+              <% if (order.status === 'pending') { %>
+                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-yellow-100 text-yellow-800">Onay Bekliyor</span>
+              <% } else if (order.status === 'approved') { %>
+                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-green-100 text-green-800">Onaylandı</span>
+              <% } else if (order.status === 'rejected') { %>
+                <span class="px-2 py-1 text-xs font-semibold rounded-full bg-red-100 text-red-800">Reddedildi</span>
+              <% } %>
+            </td>
+            <td class="px-6 py-4 whitespace-nowrap text-sm font-medium">
+              <% if (order.status === 'pending') { %>
+                <form method="POST" action="/admin/orders/<%= order.id %>/approve" class="inline">
+                  <button type="submit" class="text-green-600 hover:text-green-900 mr-3">Onayla</button>
+                </form>
+                <form method="POST" action="/admin/orders/<%= order.id %>/reject" class="inline">
+                  <button type="submit" class="text-red-600 hover:text-red-900">Reddet</button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }); %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

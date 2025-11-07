@@ -1,0 +1,95 @@
+<!doctype html>
+<html class="h-full bg-gray-100">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= product.name %> - Ürün Detayı</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="h-full">
+    <div class="min-h-full">
+      <nav class="bg-white shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex justify-between h-16">
+            <div class="flex">
+              <div class="flex-shrink-0 flex items-center space-x-4">
+                <img src="/images/LogoBlack.png" alt="Logo" class="h-10 w-auto">
+                <a href="/dealer" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-700 bg-gray-100 hover:bg-gray-200">
+                  <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                  </svg>
+                  Geri
+                </a>
+              </div>
+            </div>
+            <div class="flex items-center">
+              <a href="/logout" class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-red-700 bg-red-100 hover:bg-red-200">
+                Çıkış Yap
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <main class="py-10">
+        <div class="max-w-3xl mx-auto sm:px-6 lg:px-8">
+          <div class="bg-white overflow-hidden shadow rounded-lg">
+            <div class="px-4 py-5 sm:p-6">
+              <div class="grid grid-cols-1 gap-6">
+                <div>
+                  <h1 class="text-3xl font-bold text-gray-900 mb-4"><%= product.name %></h1>
+                  <% if (product.image) { %>
+                    <img src="<%= product.image %>" alt="<%= product.name %>" class="w-full max-w-lg h-64 object-cover rounded-lg shadow-sm mb-6">
+                  <% } %>
+                  <div class="prose max-w-none">
+                    <p class="text-gray-700 text-lg mb-4"><%= product.description %></p>
+                  </div>
+                  
+                  <div class="mt-6 border-t border-gray-200 pt-6">
+                    <div class="flex items-baseline">
+                      <h2 class="text-2xl font-bold text-green-600"><%= product.price %> TL</h2>
+                      <span class="ml-4 text-gray-500">
+                        Stok: <%= product.stock %> adet
+                      </span>
+                    </div>
+
+                    <div class="mt-8">
+                      <h3 class="text-lg font-medium text-gray-900 mb-4">Sipariş Oluştur</h3>
+                      <form action="/dealer/order" method="post" class="space-y-4">
+                        <input type="hidden" name="items[0][product_id]" value="<%= product.id %>">
+                        <div>
+                          <label class="block text-sm font-medium text-gray-700">
+                            Sipariş Adedi
+                            <div class="mt-1">
+                              <input 
+                                name="items[0][qty]" 
+                                type="number" 
+                                value="1" 
+                                min="1" 
+                                max="<%= product.stock %>"
+                                class="shadow-sm focus:ring-blue-500 focus:border-blue-500 block w-full sm:text-sm border-gray-300 rounded-md"
+                              >
+                            </div>
+                          </label>
+                        </div>
+                        <button 
+                          type="submit"
+                          class="w-full inline-flex items-center justify-center px-4 py-2 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
+                        >
+                          <svg class="h-5 w-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/>
+                          </svg>
+                          Sipariş Ver
+                        </button>
+                      </form>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </body>
+</html>

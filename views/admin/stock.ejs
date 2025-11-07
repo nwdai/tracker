@@ -1,0 +1,138 @@
+<%- include('../partials/header') %>
+
+<div class="py-10">
+  <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+    <h1 class="text-2xl font-bold text-gray-900 mb-8">Ürün & Stok Yönetimi</h1>
+    
+    <div class="grid grid-cols-1 gap-8">
+      <!-- Yeni Ürün Ekleme -->
+      <div class="bg-white overflow-hidden shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-4">Yeni Ürün Ekle</h2>
+          <form action="/admin/product" method="post" enctype="multipart/form-data" class="space-y-4">
+            <div>
+              <label class="block text-sm font-medium text-gray-700">
+                Ürün Adı
+                <input name="name" required class="mt-2 block w-full px-4 py-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              </label>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">
+                Açıklama
+                <input name="description" class="mt-2 block w-full px-4 py-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+              </label>
+            </div>
+            <div class="grid grid-cols-2 gap-4">
+              <div>
+                <label class="block text-sm font-medium text-gray-700">
+                  Fiyat (TL)
+                  <input name="price" type="number" step="0.01" required class="mt-2 block w-full px-4 py-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </label>
+              </div>
+              <div>
+                <label class="block text-sm font-medium text-gray-700">
+                  Stok Adedi
+                  <input name="stock" type="number" required class="mt-2 block w-full px-4 py-3 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
+                </label>
+              </div>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-gray-700">
+                Ürün Görseli
+                <input name="image" type="file" accept="image/*" class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-md file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+              </label>
+            </div>
+            <button type="submit" class="w-full inline-flex justify-center items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700">
+              <svg class="h-4 w-4 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/>
+              </svg>
+              Ürün Oluştur
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- Mevcut Ürünler -->
+      <div class="bg-white shadow rounded-lg">
+        <div class="px-4 py-5 sm:p-6">
+          <h2 class="text-xl font-bold text-gray-900 mb-6">Mevcut Ürünler</h2>
+          <div class="overflow-x-auto">
+            <table class="min-w-full divide-y divide-gray-200">
+              <thead class="bg-gray-50">
+                <tr>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Ürün</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Toplam Stok</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Rezerve</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Kullanılabilir</th>
+                  <th scope="col" class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Stok Ekle</th>
+                </tr>
+              </thead>
+              <tbody class="bg-white divide-y divide-gray-200">
+                <% products.forEach(p => { %>
+                  <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                      <%= p.name %>
+                      <% if (p.image) { %>
+                        <img src="<%= p.image %>" alt="" class="h-8 w-8 rounded-full inline-block ml-2">
+                      <% } %>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <%= p.stock %> adet
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <% if (p.reserved_qty > 0) { %>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                          <%= p.reserved_qty %> adet
+                        </span>
+                      <% } else { %>
+                        <span class="text-sm text-gray-500">0 adet</span>
+                      <% } %>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap">
+                      <span class="text-sm <%= p.available_stock < 10 ? 'text-red-600 font-medium' : 'text-gray-500' %>">
+                        <%= p.available_stock %> adet
+                      </span>
+                    </td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
+                      <div class="flex gap-2">
+                        <input 
+                          name="qty_<%= p.id %>" 
+                          type="number" 
+                          placeholder="Miktar" 
+                          required 
+                          class="block w-24 px-3 py-2 border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500 sm:text-sm"
+                        >
+                        <form action="/admin/product/<%= p.id %>/stock/add" method="post" class="inline">
+                          <input type="hidden" name="qty" id="qty_add_<%= p.id %>">
+                          <button 
+                            type="submit" 
+                            onclick="this.form.qty.value = document.getElementsByName('qty_<%= p.id %>')[0].value"
+                            class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-green-600 hover:bg-green-700"
+                          >
+                            Ekle
+                          </button>
+                        </form>
+                        <form action="/admin/product/<%= p.id %>/stock/remove" method="post" class="inline">
+                          <input type="hidden" name="qty" id="qty_remove_<%= p.id %>">
+                          <button 
+                            type="submit" 
+                            onclick="this.form.qty.value = document.getElementsByName('qty_<%= p.id %>')[0].value"
+                            class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-white bg-red-600 hover:bg-red-700"
+                          >
+                            Çıkar
+                          </button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                <% }) %>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>
